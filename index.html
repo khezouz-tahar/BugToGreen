@@ -1,244 +1,134 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tahar Khezouz — SDET | Automatisation de tests &amp; qualité logicielle | bugtogreen.com</title>
-<meta name="description" content="SDET spécialisé en automatisation de tests E2E avec Playwright, tests d'API et CI/CD. Disponible pour missions et collaborations à Montréal.">
-<meta property="og:title" content="Tahar Khezouz — SDET | Automatisation de tests &amp; qualité logicielle">
-<meta property="og:description" content="Playwright · Postman · JMeter · GitHub Actions">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.bugtogreen.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tahar Khezouz — SDET | Automatisation de tests & qualité logicielle</title>
+<meta name="description" content="SDET spécialisé en automatisation de tests, CI/CD et qualité logicielle. Montréal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{
-  --paper:#0A0F0D; --ink:#E6EEE9; --muted:#8A9A92; --line:#1E2B25;
-  --green:#00E5A0; --green-bg:#0C2E22; --red:#FF5C6A; --red-bg:#2E1519;
-  --font:"DM Sans","Segoe UI",system-ui,-apple-system,sans-serif;
-  --head:"Syne","DM Sans",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:light){
-  :root{--paper:#F2F6F3; --ink:#14201B; --muted:#55655D; --line:#D3DDD7;
-    --green:#0E8F47; --green-bg:#DDF2E5; --red:#C8323A; --red-bg:#F9E1E2;}
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6}
-a{color:inherit}
-h1,h2.t,.logo,.proj h3,.tl strong{font-family:var(--head)}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-
-/* nav */
-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.5rem}
-.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em}
-.logo b{color:var(--green)}
-nav ul{display:flex;gap:1.25rem;list-style:none;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem}
-nav ul a:hover{color:var(--ink)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4.5rem 0 4rem}
-.status{display:inline-block;font-size:.9rem;color:var(--green);background:var(--green-bg);padding:.2rem .75rem;border-radius:99px;margin-bottom:1.25rem}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;font-weight:800;letter-spacing:-.04em}
-.role{font-size:1.25rem;font-weight:600;margin-top:1rem}
-.lead{color:var(--muted);margin-top:.75rem;max-width:34rem}
-.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
-.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:8px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
-.btn.primary{background:var(--ink);color:var(--paper)}
+:root{--bg:#fafaf9;--surface:#fff;--text:#18181b;--muted:#63636b;--line:#e7e7e4;--green:#0e9f6e;--green-soft:#e7f6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1110;--surface:#171a18;--text:#f2f3f2;--muted:#9a9f9c;--line:#262a28;--green:#34d399;--green-soft:#12261e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1110;--surface:#171a18;--text:#f2f3f2;--muted:#9a9f9c;--line:#262a28;--green:#34d399;--green-soft:#12261e;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:700;letter-spacing:-.01em}.logo span{color:var(--green)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.93rem;border:1px solid var(--line);background:var(--surface);transition:.15s}
 .btn:hover{border-color:var(--green)}
-.btn.primary:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
-
-/* test run (moment central) */
-.run{border:1.5px solid var(--ink);border-radius:12px;padding:1.25rem;background:color-mix(in srgb,var(--paper) 92%,var(--ink))}
-.run h2{font-size:.95rem;font-weight:600;color:var(--muted);margin-bottom:.75rem}
-.run ul{list-style:none;padding:0;display:grid;gap:.5rem}
-.run li{display:flex;gap:.75rem;align-items:center;font-size:.98rem;padding:.5rem .7rem;border-radius:8px;background:var(--red-bg);animation:flip .5s forwards}
-.run li::before{content:"✗";font-weight:800;color:var(--red);width:1.2rem;animation:icon .5s forwards}
-.run li:nth-child(1){animation-delay:.8s}.run li:nth-child(1)::before{animation-delay:.8s}
-.run li:nth-child(2){animation-delay:1.5s}.run li:nth-child(2)::before{animation-delay:1.5s}
-.run li:nth-child(3){animation-delay:2.2s}.run li:nth-child(3)::before{animation-delay:2.2s}
-.run li:nth-child(4){animation-delay:2.9s}.run li:nth-child(4)::before{animation-delay:2.9s}
-@keyframes flip{to{background:var(--green-bg)}}
-@keyframes icon{to{color:var(--green);content:"✓"}}
-.run p{margin-top:.9rem;font-size:.9rem;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){
-  .run li,.run li::before{animation-duration:.01s;animation-delay:0s!important}
-}
-
-/* sections */
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-h2.t{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:1.75rem}
-.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem 2rem}
-.stack h3{font-size:1rem;color:var(--muted);font-weight:600;margin-bottom:.4rem}
-.stack p{font-weight:600;font-size:1.15rem;line-height:1.4}
-.proj{display:grid;gap:0}
-.proj a{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.4rem 0 1.4rem 1.25rem;border-left:3px solid var(--line);text-decoration:none}
-.proj a+a{margin-top:.5rem}
-.proj a:hover{border-left-color:var(--green)}
-.proj h3{font-size:1.3rem;letter-spacing:-.02em}
-.proj p{color:var(--muted);grid-column:1}
-.proj .tags{grid-column:1;font-size:.9rem;color:var(--green);font-weight:600}
-.proj .go{grid-column:2;grid-row:1;align-self:start;color:var(--muted)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.about p+p{margin-top:1rem}
-.about p{max-width:34rem}
-.facts{border-left:3px solid var(--green);padding-left:1.25rem;display:grid;gap:.9rem;align-content:start}
-.facts dt{font-size:.9rem;color:var(--muted)}
-.facts dd{font-weight:600}
-.tl{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:.4rem}
-.tl li{position:relative;padding:0 0 1.75rem 1.5rem}
-.tl li::before{content:"";position:absolute;left:-.5rem;top:.55rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--paper);border:2px solid var(--green)}
-.tl small{color:var(--muted);display:block}
-.tl strong{font-size:1.15rem}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.contact ul{list-style:none;padding:0;display:grid;gap:.6rem}
-.contact ul a{font-weight:600}
-footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
-
-@media (max-width:760px){
-  .hero,.about,.contact{grid-template-columns:1fr;gap:2rem}
-  .stack{grid-template-columns:1fr 1fr}
-  .hero{padding-top:2.5rem}
-  nav ul{gap:.9rem}
-  nav ul li:last-child{display:none}
-}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{filter:brightness(.93)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#06231a}}
+.hero{padding:88px 0 64px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:99px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.03em;margin:22px 0 14px}
+.role{font-size:1.2rem;color:var(--green);font-weight:600;margin:0 0 16px}
+.lead{max-width:600px;color:var(--muted);font-size:1.08rem;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:1.9rem;letter-spacing:-.02em}.stats span{color:var(--muted);font-size:.9rem}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--green);font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:1.9rem;letter-spacing:-.02em;margin:6px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-weight:500}
+.chip.ai{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.15s;display:block}
+a.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card small{color:var(--green);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.card h3{margin:8px 0;font-size:1.1rem}
+.card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.78rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.two p{margin:0 0 16px;color:var(--muted)}.two p strong{color:var(--text)}
+.lang{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.lang span:last-child{color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--muted);font-size:.9rem}.tl b{display:block}.tl span{color:var(--muted);font-size:.93rem}
+.contact{background:var(--green-soft);border:1px solid var(--line);border-radius:18px;padding:44px;text-align:center}
+.contact h2{margin-bottom:8px}.contact p{color:var(--muted);margin:0 0 24px}
+.links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--green)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}
+@media (max-width:700px){nav ul{display:none}.two{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:2px}.hero{padding-top:56px}.contact{padding:30px 20px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stats b{font-size:1.4rem}}
 </style>
 </head>
 <body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">bugtogreen<span>.com</span></a>
+<ul><li><a href="#stack">Stack</a></li><li><a href="#projets">Projets</a></li><li><a href="#apropos">À propos</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn primary" href="https://www.bugtogreen.com/cv-tahar-khezouz.pdf">CV (PDF)</a>
+</nav></div></header>
 
-<header>
-  <div class="wrap">
-    <nav aria-label="Navigation principale">
-      <a class="logo" href="#top">bugtogreen<b>.com</b></a>
-      <ul>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#projets">Projets</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="https://www.bugtogreen.com/cv-tahar-khezouz.pdf">CV (PDF)</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<main class="wrap">
+<div class="hero">
+<span class="badge"><i></i>Disponible · Remote & hybride · Montréal</span>
+<h1>Tahar Khezouz</h1>
+<p class="role">SDET — Automatisation de tests & qualité logicielle</p>
+<p class="lead">Je conçois des stratégies de test fiables et des pipelines automatisés pour livrer plus vite, avec confiance.</p>
+<div class="cta"><a class="btn primary" href="https://www.bugtogreen.com/cv-tahar-khezouz.pdf">Télécharger mon CV</a><a class="btn" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a></div>
+<div class="stats"><div><b>54+</b><span>cas de test</span></div><div><b>3</b><span>projets portfolio</span></div><div><b>10</b><span>outils maîtrisés</span></div></div>
+</div>
 
-<main id="top">
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <span class="status">Disponible · remote &amp; hybride · Montréal</span>
-        <h1>Tahar Khezouz</h1>
-        <p class="role">SDET — automatisation de tests &amp; qualité logicielle</p>
-        <p class="lead">Je transforme les bugs en livraisons vertes. Playwright, tests d'API, tests de charge et pipelines GitHub Actions.</p>
-        <div class="cta">
-          <a class="btn primary" href="#projets">Voir mes projets</a>
-          <a class="btn" href="https://www.bugtogreen.com/cv-tahar-khezouz.pdf">Télécharger le CV</a>
-          <a class="btn" href="#contact">Me contacter</a>
-        </div>
-      </div>
+<section id="stack">
+<div class="eyebrow">Compétences</div><h2>Mon stack QA</h2>
+<div class="chips"><span class="chip ai">IA</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">Playwright</span><span class="chip">Selenium</span><span class="chip">Robot Framework</span><span class="chip">Postman</span><span class="chip">JMeter</span><span class="chip">Jira</span></div>
+</section>
 
-      <div class="run" role="img" aria-label="Exemple d'exécution de tests : les 4 tests passent au vert">
-        <h2>npx playwright test</h2>
-        <ul aria-hidden="true">
-          <li>Le login redirige vers le tableau de bord</li>
-          <li>Le panier conserve les articles</li>
-          <li>GET /orders renvoie 200</li>
-          <li>Le pipeline passe sur main</li>
-        </ul>
-        <p>4 tests · 54 cas écrits sur ShopFlow</p>
-      </div>
-    </div>
-  </div>
+<section id="projets">
+<div class="eyebrow">Portfolio</div><h2>Projets récents</h2>
+<div class="grid">
+<a class="card" href="https://github.com/TON_GITHUB/shopflow"><small>E2E · Automatisation</small><h3>ShopFlow — Suite QA e-commerce</h3><p>54 cas de test : smoke, régression et E2E avec Page Object Model, intégrés en CI/CD.</p><div class="tags"><span>Playwright</span><span>TypeScript</span><span>POM</span><span>CI/CD</span></div></a>
+<a class="card" href="https://github.com/TON_GITHUB/api-pipeline"><small>Tests d’API</small><h3>API Regression Pipeline</h3><p>Suite Newman automatisée pour des endpoints REST, avec rapport HTML et intégration CI/CD.</p><div class="tags"><span>Postman</span><span>Newman</span><span>CI/CD</span></div></a>
+<a class="card" href="https://github.com/TON_GITHUB/load-testing"><small>Performance</small><h3>Load Testing — JMeter</h3><p>Tests de charge et de stress sur un parcours critique, analyse des seuils et reporting.</p><div class="tags"><span>JMeter</span><span>Stress test</span><span>Reporting</span></div></a>
+</div>
+</section>
 
-  <div class="wrap">
-    <section id="stack">
-      <h2 class="t">Mon stack QA</h2>
-      <div class="stack">
-        <div><h3>Tests E2E</h3><p>Playwright</p></div>
-        <div><h3>Langages</h3><p>TypeScript / JavaScript, Python, Java</p></div>
-        <div><h3>CI/CD</h3><p>GitHub Actions</p></div>
-        <div><h3>Tests d'API</h3><p>Postman</p></div>
-        <div><h3>Performance</h3><p>JMeter</p></div>
-        <div><h3>Gestion &amp; documentation</h3><p>Jira, Confluence</p></div>
-      </div>
-    </section>
+<section id="apropos">
+<div class="eyebrow">À propos</div><h2>Qui suis-je ?</h2>
+<div class="two">
+<div>
+<p>Je suis <strong>SDET</strong> (Software Development Engineer in Test), passionné par la qualité logicielle et l’automatisation. Mon objectif : que chaque livraison soit <strong>fiable, performante et accessible</strong>.</p>
+<p>Après plus de dix ans comme technicien réseaux et IT, j’ai fait le pivot vers la QA à Montréal. Je couvre tout le cycle de test : stratégie, plans, <strong>automatisation</strong>, sécurité et intégration CI/CD, avec une approche <strong>Shift Left</strong>.</p>
+</div>
+<div>
+<div class="eyebrow" style="margin-bottom:6px">Langues</div>
+<div class="lang"><span>Français</span><span>Courant</span></div>
+<div class="lang"><span>Anglais</span><span>Professionnel</span></div>
+</div>
+</div>
+</section>
 
-    <section id="projets">
-      <h2 class="t">Projets récents</h2>
-      <div class="proj">
-        <!-- À REMPLACER : remplace TON_GITHUB par ton vrai nom d'utilisateur GitHub -->
-        <a href="https://github.com/TON_GITHUB/shopflow">
-          <h3>ShopFlow — suite de tests e-commerce</h3><span class="go" aria-hidden="true">↗</span>
-          <p>54 cas de test : smoke, régression et E2E avec Page Object Model sur un projet e-commerce.</p>
-          <span class="tags">Playwright · TypeScript · POM · GitHub Actions</span>
-        </a>
-        <a href="https://github.com/TON_GITHUB/api-pipeline">
-          <h3>API Regression Pipeline</h3><span class="go" aria-hidden="true">↗</span>
-          <p>Collections Postman exécutées avec Newman sur les endpoints REST, avec rapport HTML et intégration CI/CD.</p>
-          <span class="tags">Postman · Newman · GitHub Actions</span>
-        </a>
-        <a href="https://github.com/TON_GITHUB/load-testing">
-          <h3>Tests de charge — JMeter</h3><span class="go" aria-hidden="true">↗</span>
-          <p>Tests de charge et de stress sur un parcours utilisateur critique, avec analyse des seuils et rapport détaillé.</p>
-          <span class="tags">JMeter · Stress test · Reporting</span>
-        </a>
-      </div>
-    </section>
+<section id="parcours">
+<div class="eyebrow">Parcours</div><h2>Formation & certifications</h2>
+<ul class="tl">
+<li><time>2024</time><div><b>ISTQB Foundation Level</b><span>Certification internationale en test logiciel</span></div></li>
+<li><time>AEC</time><div><b>Qualité logicielle</b><span>Collège de Bois-de-Boulogne, Montréal</span></div></li>
+<li><time>Diplôme</time><div><b>Ingénierie informatique</b><span>Université de Skikda</span></div></li>
+<li><time>En continu</time><div><b>Portfolio QA — ShopFlow</b><span>E-commerce · 54 cas de test · GitHub Actions</span></div></li>
+</ul>
+</section>
 
-    <section id="apropos">
-      <h2 class="t">Qui suis-je ?</h2>
-      <div class="about">
-        <div>
-          <p>Je suis <strong>SDET</strong> (Software Development Engineer in Test) et je veux que chaque livraison soit fiable et performante.</p>
-          <p>Je couvre tout le cycle de test : stratégie, plans de test, <strong>automatisation E2E</strong>, tests d'API, tests de charge et intégration CI/CD. J'applique le <strong>Shift Left</strong> pour trouver les bugs le plus tôt possible.</p>
-          <p>Avant la QA, j'ai passé plus de dix ans comme technicien réseau et IT. Je sais comment un système tombe en panne en production, et ça guide mes scénarios de test.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Basé à</dt><dd>Montréal</dd></div>
-          <div><dt>Langues</dt><dd>Français, anglais</dd></div>
-          <div><dt>Ouvert à</dt><dd>Missions, CDI, remote et hybride</dd></div>
-          <div><dt>Délai de réponse</dt><dd>Sous 24 h</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="parcours">
-      <h2 class="t">Parcours</h2>
-      <ol class="tl">
-        <li><small>2024 — 2025</small><strong>Roadmap QA de 12 semaines</strong><small>Playwright, TypeScript, CI/CD</small></li>
-        <li><small>2024</small><strong>ISTQB Foundation Level</strong><small>Certification internationale en test logiciel</small></li>
-        <li><small>Formation</small><strong>AEC en qualité logicielle</strong><small>Collège de Bois-de-Boulogne, Montréal</small></li>
-        <li><small>Formation</small><strong>Diplôme en génie informatique</strong><small>Université de Skikda, Algérie</small></li>
-        <li><small>10+ ans</small><strong>Technicien réseau et IT</strong><small>Algérie</small></li>
-      </ol>
-    </section>
-
-    <section id="contact">
-      <h2 class="t">Travaillons ensemble</h2>
-      <div class="contact">
-        <div>
-          <p><strong>Une opportunité ?</strong></p>
-          <p>Mission, CDI ou collaboration : j'y réponds sous 24 h.</p>
-          <div class="cta"><a class="btn primary" href="mailto:hello@bugtogreen.com">M'écrire</a></div>
-        </div>
-        <ul>
-          <!-- À REMPLACER : TON_GITHUB et TON_LINKEDIN -->
-          <li><a href="https://github.com/TON_GITHUB">GitHub : projets et code</a></li>
-          <li><a href="https://linkedin.com/in/TON_LINKEDIN">LinkedIn : profil pro</a></li>
-          <li><a href="mailto:hello@bugtogreen.com">hello@bugtogreen.com</a></li>
-          <li><a href="https://www.bugtogreen.com/cv-tahar-khezouz.pdf">cv-tahar-khezouz.pdf</a></li>
-        </ul>
-      </div>
-    </section>
-  </div>
+<section id="contact" style="border:0">
+<div class="contact">
+<h2>Une opportunité ?</h2>
+<p>Je réponds sous 24 h à toute offre de poste, mission ou collaboration.</p>
+<div class="cta" style="justify-content:center"><a class="btn primary" href="mailto:hello@bugtogreen.com">M’écrire</a><a class="btn" href="https://www.bugtogreen.com/cv-tahar-khezouz.pdf">Télécharger le CV</a></div>
+<div class="links"><a href="https://github.com/TON_GITHUB">GitHub</a><a href="https://linkedin.com/in/TON_LINKEDIN">LinkedIn</a><a href="mailto:hello@bugtogreen.com">hello@bugtogreen.com</a></div>
+</div>
+</section>
 </main>
-
-<footer>
-  <div class="wrap">bugtogreen.com · Tahar Khezouz · SDET · © 2026</div>
-</footer>
-
+<footer>© 2026 Tahar Khezouz · bugtogreen.com</footer>
 </body>
 </html>
